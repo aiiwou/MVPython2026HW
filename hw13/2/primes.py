@@ -9,8 +9,7 @@ def count_primes(start, end):
     start = max(start, 2)
     if start >= end:
         return 0
-
-    # Решето Эратосфена для делителей до корня из последнего числа.
+    
     limit = isqrt(end - 1)
     base = bytearray([1]) * (limit + 1)
     segment = bytearray([1]) * (end - start)
@@ -22,7 +21,6 @@ def count_primes(start, end):
         for multiple in range(p * p, limit + 1, p):
             base[multiple] = 0
 
-        # Первое кратное p в отрезке, начиная с p².
         first = max(p * p, (start + p - 1) // p * p)
         for multiple in range(first, end, p):
             segment[multiple - start] = 0
